@@ -1,26 +1,17 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>ZAGBest - Movies and Series</title>
-    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="./css/styling.css">
 </head>
+
 <body>
 
     <ul class="navbar">
         <li><a href="index.html">Home</a></li>
-        <li><a href="#" onclick="showType('movie')">Movies</a></li>
-        <li><a href="#" onclick="showType('series')">Series</a></li>
-        <li class="dropdown">
-            <a href="#">Genres &#9662;</a>
-            <ul class="dropdown-content">
-                <li><a href="#" onclick="showGenre('action')">Action</a></li>
-                <li><a href="#" onclick="showGenre('comedy')">Comedy</a></li>
-                <li><a href="#" onclick="showGenre('drama')">Drama</a></li>
-                <li><a href="#" onclick="showGenre('horror')">Horror</a></li>
-            </ul>
-        </li>
-        <li><a href="#" id="watchlist">Watchlist (0)</a></li>
+        <li><a href="watchlist.html" id="watchlist">Watchlist (0)</a></li>
         <li><a href="login.html">Login</a></li>
     </ul>
 
@@ -33,125 +24,23 @@
         <input type="button" value="Series" onclick="showType('series')">
         <input type="button" value="عربي" onclick="showLang('ar')">
         <input type="button" value="أجنبي" onclick="showLang('en')">
+        <select id="genre-select" onchange="showGenre(this.value)">
+            <option value="all">All Genres</option>
+            <option value="action">Action</option>
+            <option value="comedy">Comedy</option>
+            <option value="drama">Drama</option>
+            <option value="horror">Horror</option>
+        </select>
     </div>
 
     <div class="cards">
 
-        <div class="card" data-type="movie" data-genre="action" data-lang="en">
-            <img class="poster" src="inception.jpg" alt="Inception">
-            <p class="card-title">Inception</p>
-            <p class="card-info">2010 - Movie - 8.8</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="movie" data-genre="action" data-lang="en">
-            <img class="poster" src="dark-knight.jpg" alt="The Dark Knight">
-            <p class="card-title">The Dark Knight</p>
-            <p class="card-info">2008 - Movie - 9.0</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="movie" data-genre="drama" data-lang="en">
-            <img class="poster" src="interstellar.jpg" alt="Interstellar">
-            <p class="card-title">Interstellar</p>
-            <p class="card-info">2014 - Movie - 8.6</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="movie" data-genre="drama" data-lang="en">
-            <img class="poster" src="joker.jpg" alt="Joker">
-            <p class="card-title">Joker</p>
-            <p class="card-info">2019 - Movie - 8.4</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="drama" data-lang="en">
-            <img class="poster" src="breaking-bad.jpg" alt="Breaking Bad">
-            <p class="card-title">Breaking Bad</p>
-            <p class="card-info">2008 - Series - 9.5</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="horror" data-lang="en">
-            <img class="poster" src="stranger-things.jpg" alt="Stranger Things">
-            <p class="card-title">Stranger Things</p>
-            <p class="card-info">2016 - Series - 8.7</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="action" data-lang="en">
-            <img class="poster" src="money-heist.jpg" alt="Money Heist">
-            <p class="card-title">Money Heist</p>
-            <p class="card-info">2017 - Series - 8.2</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="comedy" data-lang="en">
-            <img class="poster" src="friends.jpg" alt="Friends">
-            <p class="card-title">Friends</p>
-            <p class="card-info">1994 - Series - 8.9</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-
-        <div class="card" data-type="movie" data-genre="horror" data-lang="ar">
-            <img class="poster" src="elephant-blue.jpg" alt="الفيل الأزرق">
-            <p class="card-title">الفيل الأزرق</p>
-            <p class="card-info">2014 - Movie - 8.0</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="movie" data-genre="action" data-lang="ar">
-            <img class="poster" src="casablanca.jpg" alt="كازابلانكا">
-            <p class="card-title">كازابلانكا</p>
-            <p class="card-info">2019 - Movie - 7.3</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="movie" data-genre="drama" data-lang="ar">
-            <img class="poster" src="diamond-dust.jpg" alt="تراب الماس">
-            <p class="card-title">تراب الماس</p>
-            <p class="card-info">2018 - Movie - 7.5</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="movie" data-genre="action" data-lang="ar">
-            <img class="poster" src="welad-rizk.jpg" alt="ولاد رزق">
-            <p class="card-title">ولاد رزق</p>
-            <p class="card-info">2015 - Movie - 7.0</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="horror" data-lang="ar">
-            <img class="poster" src="paranormal.jpg" alt="ما وراء الطبيعة">
-            <p class="card-title">ما وراء الطبيعة</p>
-            <p class="card-info">2020 - Series - 7.5</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="drama" data-lang="ar">
-            <img class="poster" src="newton-game.jpg" alt="لعبة نيوتن">
-            <p class="card-title">لعبة نيوتن</p>
-            <p class="card-info">2021 - Series - 7.6</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="action" data-lang="ar">
-            <img class="poster" src="the-choice.jpg" alt="الاختيار">
-            <p class="card-title">الاختيار</p>
-            <p class="card-info">2020 - Series - 8.1</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
-
-        <div class="card" data-type="series" data-genre="drama" data-lang="ar">
-            <img class="poster" src="al-hayba.jpg" alt="الهيبة">
-            <p class="card-title">الهيبة</p>
-            <p class="card-info">2017 - Series - 7.7</p>
-            <input type="button" class="watch-btn" value="+ Watchlist" onclick="addToList(this)">
-        </div>
     </div>
 
-    <script src="script.js"></script>
-
+    <script src="./js/data.js"></script>
+    <script src="./js/watchlist.js"></script>
+    <script src="./js/index.js"></script>
+    <script src="./js/filters.js"></script>
 </body>
+
 </html>
